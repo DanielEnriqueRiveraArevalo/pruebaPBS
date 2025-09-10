@@ -1,1 +1,54 @@
-<p>product-detail-component works!</p>
+<div *ngIf="loading" class="loading">
+  <p>Cargando producto...</p>
+</div>
+
+<div *ngIf="error" class="error">
+  <p>{{ error }}</p>
+</div>
+
+<div *ngIf="product && !loading" class="product-detail">
+  <div class="back-button">
+    <button (click)="goBack()" class="btn-back">← Volver al listado</button>
+  </div>
+  
+  <div class="product-header">
+    <h1>{{ product.title }}</h1>
+  </div>
+  
+  <div class="product-content">
+    <div class="product-image">
+      <img [src]="product.image" [alt]="product.title" />
+    </div>
+    
+    <div class="product-info">
+      <div class="price">
+        <h2>${{ product.price }}</h2>
+      </div>
+      
+      <div class="description">
+        <h3>Descripción</h3>
+        <p>{{ product.description }}</p>
+      </div>
+      
+      <div class="category">
+        <h3>Categoría</h3>
+        <p>{{ product.category }}</p>
+      </div>
+      
+      <div class="rating">
+        <h3>Rating</h3>
+        <p>⭐ {{ product.rating.rate }}/5 ({{ product.rating.count }} valoraciones)</p>
+      </div>
+      
+      <div class="actions">
+        <button (click)="toggleFavorite()" class="btn-favorite" [class.is-favorite]="isFavorite()">
+          {{ isFavorite() ? '❤️ Eliminar de Favoritos' : '🤍 Agregar a Favoritos' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!product && !loading && !error" class="not-found">
+  <p>Producto no encontrado.</p>
+</div>

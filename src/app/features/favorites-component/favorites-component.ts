@@ -20,9 +20,9 @@ export class FavoritesComponent {
   favoriteProducts(): Product[] {
     const all = this.productService.products();
     const favIds = this.favoriteService.favorites();
-    return all.filter(p => favIds.includes(p.id));
+    return all.filter(p => favIds.includes(Number(p.id)));
   }
-  removeFavorite(productId: number) {
-    this.favoriteService.removeFavorite(productId);
+  removeFavorite(productId: number | string) {
+    this.favoriteService.removeFavorite(Number(productId));
   }
 }

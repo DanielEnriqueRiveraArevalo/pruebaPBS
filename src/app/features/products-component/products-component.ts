@@ -19,20 +19,21 @@ export class ProductsComponent {
   ) {
     this.productService.fetchProducts();
   }
-  goToDetail(productId: number) {
+  goToDetail(productId: number | string) {
     this.router.navigate([`/product/${productId}`]);
   }
   get products() {
     return this.productService.products;
   }
-  isFavorite(productId: number): boolean {
-    return this.favoriteService.isFavorite(productId);
+  isFavorite(productId: number | string): boolean {
+    return this.favoriteService.isFavorite(Number(productId));
   }
-  toggleFavorite(productId: number) {
-    if (this.isFavorite(productId)) {
-      this.favoriteService.removeFavorite(productId);
+  toggleFavorite(productId: number | string) {
+    const id = Number(productId);
+    if (this.isFavorite(id)) {
+      this.favoriteService.removeFavorite(id);
     } else {
-      this.favoriteService.addFavorite(productId);
+      this.favoriteService.addFavorite(id);
     }
   }
 }
