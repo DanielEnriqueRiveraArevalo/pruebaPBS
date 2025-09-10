@@ -6,12 +6,30 @@
 				<img [src]="product.image" [alt]="product.title" />
 				<h3>{{ product.title }}</h3>
 				<p class="price">${{ product.price }}</p>
-						<button (click)="toggleFavorite(product.id)" class="favorite-btn">
-							{{ isFavorite(product.id) ? 'Eliminar de Favoritos' : 'Agregar a Favoritos' }}
-						</button>
-										<button class="detail-btn-small" (click)="goToDetail(product.id)" title="Ver detalle">
-											Ver Detalle
-										</button>
+							<div class="actions">
+								<button (click)="toggleFavorite(product.id)" class="favorite-btn">
+									{{ isFavorite(product.id) ? 'Eliminar de Favoritos' : 'Agregar a Favoritos' }}
+								</button>
+								<button class="detail-btn-small" (click)="goToDetail(product.id)" title="Ver detalle">
+									Ver Detalle
+								</button>
+								<button class="edit-btn" (click)="startEdit(product)">Editar</button>
+								<button class="delete-btn" (click)="deleteProduct(product.id)">Eliminar</button>
+							</div>
+				<!-- Modal de edición -->
+				<div class="modal" *ngIf="editingProduct && editingProduct.id === product.id">
+					<div class="modal-content">
+						<h3>Editar producto</h3>
+						<form (ngSubmit)="saveEdit()">
+							<input [(ngModel)]="editingProduct!.title" name="title" placeholder="Título" required />
+							<input [(ngModel)]="editingProduct!.price" name="price" type="number" placeholder="Precio" required />
+							<textarea [(ngModel)]="editingProduct!.description" name="description" placeholder="Descripción" required></textarea>
+							<button type="submit" class="save-btn">Guardar</button>
+							<button type="button" class="cancel-btn" (click)="cancelEdit()">Cancelar</button>
+						</form>
+					</div>
+					<div class="modal-backdrop" (click)="cancelEdit()"></div>
+				</div>
 			</div>
 		}
 	</div>

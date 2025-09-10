@@ -16,4 +16,12 @@ export class ProductService {
   getFeatured(count: number = 4): Product[] {
     return this.products().slice(0, count);
   }
+
+    updateProduct(product: Product) {
+      return this.http.put(`${this.apiUrl}/${product.id}`, product);
+    }
+
+    deleteProduct(productId: number | string) {
+      return this.http.delete(`${this.apiUrl}/${productId}`);
+    }
 }

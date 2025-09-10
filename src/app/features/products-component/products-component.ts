@@ -3,11 +3,13 @@ import { ProductService } from '../../core/services/product.service';
 import { Product } from '../../core/models/product.model';
 import { FavoriteService } from '../../core/services/favorite.service';
 import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-products-component',
   standalone: true,
-  imports: [],
+    imports: [CommonModule, FormsModule],
   templateUrl: './products-component.html',
   styleUrl: './products-component.css'
 })
@@ -34,6 +36,34 @@ export class ProductsComponent {
       this.favoriteService.removeFavorite(id);
     } else {
       this.favoriteService.addFavorite(id);
+    }
+  }
+
+  editingProduct: Product | null = null;
+
+  startEdit(product: Product) {
+    // Clonamos el producto para edición
+    this.editingProduct = { ...product };
+  }
+
+  cancelEdit() {
+    this.editingProduct = null;
+  }
+
+  saveEdit() {
+    if (this.editingProduct) {
+      this.productService.updateProduct(this.editingProduct).subscribe(() => {
+        this.productService.fetchProducts();
+        this.editingProduct = null;
+      });
+    }
+  }
+
+  deleteProduct(productId: number | string) {
+    if (confirm('¿Seguro que deseas eliminar este producto?')) {
+      this.productService.deleteProduct(productId).subscribe(() => {
+        this.productService.fetchProducts();
+      });
     }
   }
 }
