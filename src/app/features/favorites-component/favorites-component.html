@@ -1,0 +1,16 @@
+<section class="favorites-list">
+	<h2>Mis Favoritos</h2>
+	<div class="products-grid">
+		@for (product of favoriteProducts(); track product.id) {
+			<div class="product-card">
+				<img [src]="product.image" [alt]="product.title" />
+				<h3>{{ product.title }}</h3>
+				<p class="price">${{ product.price }}</p>
+				<button (click)="removeFavorite(product.id)" class="favorite-btn">Eliminar de Favoritos</button>
+			</div>
+		}
+		@empty {
+			<p>No tienes productos favoritos.</p>
+		}
+	</div>
+</section>

@@ -1,0 +1,18 @@
+<section class="products-list">
+	<h2>Todos los productos</h2>
+	<div class="products-grid">
+		@for (product of products(); track product.id) {
+			<div class="product-card">
+				<img [src]="product.image" [alt]="product.title" />
+				<h3>{{ product.title }}</h3>
+				<p class="price">${{ product.price }}</p>
+						<button (click)="toggleFavorite(product.id)" class="favorite-btn">
+							{{ isFavorite(product.id) ? 'Eliminar de Favoritos' : 'Agregar a Favoritos' }}
+						</button>
+										<button class="detail-btn-small" (click)="goToDetail(product.id)" title="Ver detalle">
+											Ver Detalle
+										</button>
+			</div>
+		}
+	</div>
+</section>
